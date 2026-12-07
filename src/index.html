@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Eye Exam · find your Ghostty theme</title>
+<style>/*__STYLE__*/</style>
+<script>
+  try {
+    const m = localStorage.getItem("tee-mode");
+    if (m === "light" || m === "dark") document.documentElement.dataset.mode = m;
+  } catch {}
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◐</span>
+    <span>Theme Eye Exam</span>
+  </div>
+  <div class="right">
+    <div class="status" id="status"></div>
+    <div class="mode" role="group" aria-label="Page appearance">
+      <button data-mode="auto" aria-pressed="true">Auto</button>
+      <button data-mode="light" aria-pressed="false">Light</button>
+      <button data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <section id="intro" class="screen">
+    <h1>Which one looks better?</h1>
+    <p class="lead">
+      Ghostty includes <strong id="count"></strong> themes. Do not look
+      through all of them. Pick between two terminals, like at the eye
+      doctor, about 20 times. The exam learns what you like and shows the
+      themes that fit you best.
+    </p>
+    <p class="hint">Theme names stay hidden until the end, so they cannot
+      change your choice.</p>
+    <button class="primary" id="start">Start the exam</button>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> pick &nbsp;·&nbsp;
+      <kbd>Space</kbd> no preference &nbsp;·&nbsp; <kbd>Z</kbd> undo</p>
+  </section>
+
+  <section id="exam" class="screen hidden">
+    <div class="duel">
+      <button class="choice" id="left" aria-label="Pick left (left arrow)">
+        <div class="term" id="termL"></div>
+        <span class="tag"><kbd>←</kbd> This one</span>
+      </button>
+      <button class="choice" id="right" aria-label="Pick right (right arrow)">
+        <div class="term" id="termR"></div>
+        <span class="tag">This one <kbd>→</kbd></span>
+      </button>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="undo">Undo <kbd>Z</kbd></button>
+      <button class="ghost" id="skip">No preference <kbd>Space</kbd></button>
+      <button class="ghost" id="finish">Show results now</button>
+    </div>
+    <div class="progress"><div id="progbar"></div></div>
+  </section>
+
+  <section id="results" class="screen hidden">
+    <h1>Your themes</h1>
+    <div class="profile" id="profile"></div>
+    <div class="pair" id="pair"></div>
+    <ol class="top" id="top"></ol>
+    <div class="actions">
+      <button class="primary" id="more">Refine (10 more rounds)</button>
+      <button class="ghost" id="restart">Start again</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="source"></span> Most of them come from
+  <a href="https://github.com/mbadolato/iTerm2-Color-Schemes">iTerm2-Color-Schemes</a>
+  (MIT). A fun side project, not affiliated with Ghostty.
+</footer>
+
+<script>const DATA = /*__DATA__*/null;</script>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>
