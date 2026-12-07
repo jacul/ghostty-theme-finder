@@ -12,6 +12,8 @@ Theme names stay hidden during the exam, so they cannot change your choice.
 
 **Try it:** https://jacul.github.io/ghostty-theme-finder/
 
+![Theme Eye Exam: pick between two terminal previews, then get your themes](media/demo.gif)
+
 A fun side project. Not affiliated with Ghostty.
 
 ## Usage
@@ -104,6 +106,16 @@ sh test/command-test.sh                      # default test themes
 sh test/command-test.sh "light:Nord Light,dark:Nord"
 ```
 To try other parameters, use `PARAMS='{"LR":0.3}' node test/simulate.js`.
+
+## Demo GIF
+
+`tools/make-demo.sh` makes `media/demo.gif` again. It takes headless Chrome
+screenshots of one exam, with a fixed random seed and a simulated user,
+and joins them with ffmpeg:
+
+```sh
+python3 build.py && sh tools/make-demo.sh
+```
 
 ## Credits and license
 
